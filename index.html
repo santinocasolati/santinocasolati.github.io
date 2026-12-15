@@ -167,7 +167,9 @@
   .media a:hover img{transform:scale(1.03)}
   .shots .media a{aspect-ratio:16/9}
   .shots .media:first-child{grid-column:1/-1}
-  .keyart{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .keyart{display:flex;flex-wrap:wrap;gap:16px}
+  .keyart .wide{flex:1 1 100%}
+  .keyart .tall{flex-basis:0;min-width:0}
   .keyart .media img{height:auto}
   .video{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -196,7 +198,6 @@
     .grid{grid-template-columns:1fr;gap:40px;padding:40px 0}
     .factsheet{position:static}
     .features,.shots,.credits{grid-template-columns:1fr}
-    .keyart{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -340,9 +341,11 @@
       <section id="keyart">
         <h2>Key Art</h2>
         <div class="keyart">
-          <div class="media"><a href="https://img.itch.zone/aW1nLzMzNDQ2ODIyLnBuZw==/original/2KIlsR.png" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1nLzMzNDQ2ODIyLnBuZw==/original/2KIlsR.png" alt="Unmagic cover art" loading="lazy"></a></div>
-          <div class="media"><a href="https://img.itch.zone/aW1nLzMzNDQ2ODQxLnBuZw==/original/zgKbqh.png" target="_blank" rel="noopener"><img src="https://img.itch.zone/aW1nLzMzNDQ2ODQxLnBuZw==/original/zgKbqh.png" alt="Unmagic banner" loading="lazy"></a></div>
+          <div class="media wide"><a href="images/Unmagic_Poster_Horizontal_4K.png" target="_blank" rel="noopener"><img src="images/Unmagic_Poster_Horizontal_4K.png" alt="Unmagic horizontal poster" loading="lazy"></a></div>
+          <div class="media tall" style="flex:1449"><a href="images/Unmagic_Poster_Vertical_4K.png" target="_blank" rel="noopener"><img src="images/Unmagic_Poster_Vertical_4K.png" alt="Unmagic vertical poster" loading="lazy"></a></div>
+          <div class="media tall" style="flex:1030"><a href="images/Unmagic_Banner_Final.png" target="_blank" rel="noopener"><img src="images/Unmagic_Banner_Final.png" alt="Unmagic banner" loading="lazy"></a></div>
         </div>
+        <p class="note">Click any image to open it at full resolution.</p>
       </section>
 
       <section id="studio">
@@ -356,7 +359,7 @@
           <div class="credit"><strong>Agustin Vila</strong><span>Game Designer</span></div>
           <div class="credit"><strong>Mauro Uriarte</strong><span>Level Designer &amp; Programmer</span></div>
           <div class="credit"><strong>Santino Casolati</strong><span>Game Mechanics Programmer</span></div>
-          <div class="credit"><strong>Martin Morbelli</strong><span>UI/UX</span></div>
+          <div class="credit"><strong>Martin Morbelli</strong><span>2D Artist &amp; UX/UI</span></div>
           <div class="credit"><strong>Dylan Lopez El Ali</strong><span>QA</span></div>
           <div class="credit"><strong>Santiago Schneider</strong><span>3D Artist</span></div>
         </div>
