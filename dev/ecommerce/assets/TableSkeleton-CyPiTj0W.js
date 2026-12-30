@@ -1,0 +1,1 @@
+import{av as l,o as e,c as a,F as o,g as t,e as c}from"./index-BBxtopJF.js";const n={},d=["aria-label"];function i(r,_){return e(),a("div",{class:"placeholder-glow",role:"status","aria-label":r.$t("server.loading")},[(e(),a(o,null,t(8,s=>c("div",{key:s,class:"placeholder d-block mb-2",style:{height:"3.4rem"}})),64))],8,d)}const h=l(n,[["render",i]]);export{h as T};
