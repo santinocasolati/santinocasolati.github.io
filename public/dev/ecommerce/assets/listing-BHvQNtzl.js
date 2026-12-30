@@ -1,1 +1,0 @@
-import{J as c,I as i,q as f,w as m,b as p}from"./index-BMVcTwo2.js";function d(t){const u=c(),a=i(),r=p(e=>u.name===t?u.query:e??{}),s=f(r.value.q??"");let o;const n=e=>a.replace({name:t,query:{...r.value,page:void 0,...e}});return m(s,e=>{clearTimeout(o),o=setTimeout(()=>{u.name===t&&n({q:e.trim()||void 0})},300)}),{query:r,search:s,change:n}}export{d as u};

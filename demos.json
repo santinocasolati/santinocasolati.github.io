@@ -1,5 +1,5 @@
 [
-  { "slug": "todoapp", "folder": "todo-app", "api": "" },
-  { "slug": "kanban", "folder": "kanban", "api": "" },
-  { "slug": "ecommerce", "folder": "ecommerce", "api": "" }
+  { "slug": "todoapp", "folder": "todo-app", "api": "https://jotter-api-zqgy.onrender.com" },
+  { "slug": "kanban", "folder": "kanban", "api": "https://relay-api-uyxl.onrender.com" },
+  { "slug": "ecommerce", "folder": "ecommerce", "api": "https://updraft-api.onrender.com" }
 ]
