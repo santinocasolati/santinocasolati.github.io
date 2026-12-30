@@ -1,0 +1,5 @@
+[
+  { "slug": "todoapp", "folder": "todo-app", "api": "" },
+  { "slug": "kanban", "folder": "kanban", "api": "" },
+  { "slug": "ecommerce", "folder": "ecommerce", "api": "" }
+]

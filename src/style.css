@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@import './split.css';
+
+:root {
+  --ground: #f8f5fb;
+  --surface: #ffffff;
+  --ink: #1b1325;
+  --muted: #61566f;
+  --line: #dfd6e9;
+  --accent: #7a2bd6;
+  --accent-ink: #7a2bd6;
+  --on-accent: #ffffff;
+  --dots: #7a2bd6;
+  --halo: var(--ground);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ground: #15111c;
+  --surface: #211b2c;
+  --ink: #f6f0fc;
+  --muted: #b9adc8;
+  --line: #3b3149;
+  --accent-ink: #bf94f7;
+  --dots: #a066f2;
+  --halo: rgb(21 17 28 / 0.88);
+  color-scheme: dark;
+}
+
+[data-profile='home'],
+[data-profile='dev'] {
+  --display: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --display-weight: 750;
+  --display-tracking: -0.03em;
+}
+
+[data-profile='game'] {
+  --display: 'Bowlby One', 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    scroll-padding-top: 4rem;
+  }
+
+  html::-webkit-scrollbar {
+    width: 0.875rem;
+    background: var(--ground);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    border: 0.25rem solid var(--ground);
+    border-radius: 1rem;
+    background: var(--dots);
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--dots) 80%, var(--ink));
+  }
+
+  /* Firefox only: Chrome drops ::-webkit-scrollbar if it sees scrollbar-color */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--dots) var(--ground);
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.no-transitions,
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+  transition: none !important;
+}
+
+#app {
+  overflow-x: clip;
+}
+
+[data-reveal] {
+  opacity: 0;
+  --reveal-from: translateY(1.75rem);
+  --reveal-time: 700ms;
+  --reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-reveal='in'] {
+  animation: reveal var(--reveal-time) var(--reveal-ease) calc(var(--reveal-delay, 0ms) + 60ms) both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-profile='game'] [data-reveal] {
+  --tilt: 1;
+  --reveal-from: translateY(2.5rem) rotate(calc(var(--tilt) * 1.5deg));
+  --reveal-time: 800ms;
+  --reveal-ease: cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+[data-profile='game'] [data-reveal]:nth-child(even) {
+  --tilt: -1;
+}
+[data-profile='game'] [data-reveal-kind='word'] {
+  --reveal-from: translateY(-4.5rem) rotate(calc(var(--tilt) * 14deg)) scale(0.6);
+}
+[data-profile='game'] [data-reveal-kind='title'] {
+  --reveal-from: translateX(-3rem) rotate(-9deg) scale(0.7);
+}
+[data-profile='game'] [data-reveal-kind='card'] {
+  --reveal-from: translateY(5rem) rotate(calc(var(--tilt) * 6deg)) scale(0.8);
+}
+[data-profile='game'] [data-reveal-kind='panel'] {
+  --reveal-from: translateY(4rem) scale(0.94);
+}
+
+[data-profile] [data-reveal-kind='header'] {
+  --reveal-from: translateY(-100%);
+  --reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-profile] [data-reveal-kind='fade'] {
+  --reveal-from: none;
+  --reveal-time: 1200ms;
+  --reveal-ease: ease-out;
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1;
+  }
+}
+
+@utility font-display {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility halo {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -0.9rem;
+    z-index: -1;
+    border-radius: 1.5rem;
+    background: var(--halo);
+    filter: blur(0.75rem);
+    pointer-events: none;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+@utility btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  &:hover {
+    background: color-mix(in oklab, var(--accent) 86%, var(--ink));
+  }
+}
+
+@utility btn-quiet {
+  border: 1px solid var(--line);
+  &:hover {
+    border-color: var(--ink);
+  }
+}
+
+@utility link {
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}

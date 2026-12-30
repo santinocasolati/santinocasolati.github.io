@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-profile="home" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santino Casolati</title>
+    <meta name="description" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <script>
+      history.scrollRestoration = 'manual'
+      // before first paint, avoids a flash of the wrong theme
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch (e) {}
+    </script>
+    <style>
+      #splash {
+        --splash-time: 1.5s;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        background: var(--ground, #15111c);
+        color: var(--line, #3b3149);
+        font: 750 clamp(1.25rem, 7.5vw, 5.5rem) / 1.2 system-ui, sans-serif;
+        font-family: var(--display, system-ui);
+        font-weight: var(--display-weight, 750);
+        letter-spacing: var(--display-tracking, -0.03em);
+        white-space: nowrap;
+      }
+      #splash p {
+        position: relative;
+        margin: 0;
+      }
+      #splash p::after {
+        content: attr(data-name);
+        position: absolute;
+        inset: 0;
+        color: var(--accent-ink, #bf94f7);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #splash p::after {
+          animation: splash-fill var(--splash-time) cubic-bezier(0.6, 0, 0.3, 1) both;
+        }
+      }
+      @keyframes splash-fill {
+        from {
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          clip-path: inset(0);
+        }
+      }
+    </style>
+    <noscript><style>#splash { display: none }</style></noscript>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true"><p data-name="Santino Casolati">Santino Casolati</p></div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
