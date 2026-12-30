@@ -36,9 +36,9 @@ npm run demos -- "<carpeta con los proyectos>" [slug]
 
 `api` es la URL pública de la API de cada uno. Si está vacía, la demo usa la API local.
 
-## Publicar en GitHub Pages
+## Publicar
 
-El código está en la rama `source`. `main` tiene el sitio construido, que es lo que sirve GitHub Pages.
+El código está en la rama `source`. `main` tiene el sitio construido, que es lo que sirve Render.
 
 ```
 npm run deploy
