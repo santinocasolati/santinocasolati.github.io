@@ -1,0 +1,1 @@
+import{o as a,c as e,t as r,Q as u}from"./index-Bt6hMKtR.js";const c={__name:"OrderStatus",props:{status:{type:String,required:!0}},setup(t){return(s,n)=>(a(),e("span",{class:u(["status",`status-${t.status}`])},r(s.$t(`status.${t.status}`)),3))}};export{c as _};
